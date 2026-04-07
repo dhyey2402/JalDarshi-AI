@@ -1,0 +1,114 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4: Swiss & High-Contrast (Emergency Command Center Variant)",
+  "typography": {
+    "fonts": {
+      "heading": "Chivo",
+      "body": "IBM Plex Sans",
+      "mono": "JetBrains Mono"
+    },
+    "installation_commands": [
+      "npm install @fontsource/chivo @fontsource/ibm-plex-sans @fontsource/jetbrains-mono"
+    ],
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-semibold",
+      "h4": "text-lg sm:text-xl tracking-tight font-medium",
+      "body": "text-base leading-relaxed text-zinc-300 font-sans",
+      "data_label": "text-xs uppercase tracking-[0.2em] text-zinc-400 font-mono",
+      "data_value": "text-3xl sm:text-4xl font-mono tracking-tighter"
+    }
+  },
+  "colors": {
+    "background": "#09090B",
+    "surface": "#18181B",
+    "surface_hover": "#27272A",
+    "border": "#27272A",
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "signals": {
+      "low_risk": {
+        "color": "#10B981",
+        "bg": "bg-emerald-500/10",
+        "border": "border-emerald-500/30",
+        "text": "text-emerald-400"
+      },
+      "medium_risk": {
+        "color": "#F59E0B",
+        "bg": "bg-amber-500/10",
+        "border": "border-amber-500/30",
+        "text": "text-amber-400"
+      },
+      "high_risk": {
+        "color": "#EF4444",
+        "bg": "bg-red-500/10",
+        "border": "border-red-500/30",
+        "text": "text-red-400"
+      }
+    },
+    "interactive": {
+      "primary": "#3B82F6",
+      "primary_hover": "#2563EB",
+      "primary_text": "#FFFFFF"
+    }
+  },
+  "layout": {
+    "grid_strategy": "MODE B: THE CONTROL ROOM GRID",
+    "container": "w-full max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8",
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-4 lg:grid-cols-12 gap-6",
+    "span_logic": {
+      "overview_card": "col-span-1 md:col-span-2 lg:col-span-3",
+      "main_chart": "col-span-1 md:col-span-4 lg:col-span-8 row-span-2",
+      "simulation_form": "col-span-1 md:col-span-2 lg:col-span-4 row-span-2"
+    },
+    "alignment": "Left-align dense data, charts, and metrics. Optical alignment for icons and labels."
+  },
+  "components": {
+    "card": {
+      "base_classes": "rounded-md border border-zinc-800 bg-zinc-950/50 p-6 flex flex-col gap-4 overflow-hidden relative",
+      "hover_classes": "transition-all duration-300 hover:border-zinc-700",
+      "surface_strategy": "Grid Borders - The Technical Look. Sharp, 1px solid strokes to segment data."
+    },
+    "button": {
+      "primary": "inline-flex items-center justify-center rounded-md bg-blue-600 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-zinc-950",
+      "simulation_cta": "inline-flex items-center justify-center rounded-md bg-zinc-100 px-6 py-3 text-sm font-bold text-zinc-900 transition-colors hover:bg-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-zinc-950 w-full"
+    },
+    "input": {
+      "base": "flex h-12 w-full rounded-md border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-white font-mono placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors",
+      "label": "block text-xs uppercase tracking-widest text-zinc-400 font-semibold mb-2"
+    },
+    "header": {
+      "classes": "sticky top-0 z-50 w-full border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-xl backdrop-saturate-150 h-16 flex items-center px-6"
+    }
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "installation": "npm install lucide-react",
+    "usage_rules": "Use solid strokes for high visibility. Icons should be 20px-24px.",
+    "media": [
+      {
+        "category": "simulation_background",
+        "description": "Dark water droplet background for the simulation form container to add an atmospheric texture without interfering with readability.",
+        "url": "https://images.unsplash.com/photo-1629732877581-29bfeec39415?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwxfHx3YXRlciUyMGRyb3BsZXQlMjBkYXJrfGVufDB8fHx8MTc3NDcxMTc0MHww&ixlib=rb-4.1.0&q=85",
+        "overlay": "bg-zinc-950/80"
+      }
+    ]
+  },
+  "motion_and_interactions": {
+    "transitions": "Use 'transition-all duration-200 ease-out' for micro-interactions (hover, focus).",
+    "charts": "Recharts animations should be smooth (duration 500ms) to reflect real-time data influx without aggressive flashing.",
+    "alerts": "High Risk states should have a subtle pulse animation on the border or icon to draw attention."
+  },
+  "testing": {
+    "attributes_required": true,
+    "rules": "All interactive elements, input fields, prediction result text, and charts MUST have a 'data-testid' attribute (e.g., data-testid='predict-button', data-testid='risk-level-indicator')."
+  },
+  "specific_page_instructions": {
+    "dashboard": "Follow 'F-pattern scanning'. Top row should have 3 metrics: Rainfall, River Level, Soil Moisture. Leftmost large visual should be the current overall Flood Risk Level (LOW/MEDIUM/HIGH) occupying a prominent card. Use Recharts for trend graphs in the center/bottom.",
+    "simulation_form": "Place the manual input simulation in a dedicated sidebar card on the right or bottom section. It should stand out slightly using the simulation_background image with a heavy dark overlay to differentiate it from live data feeds."
+  }
+}
